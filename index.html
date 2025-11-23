@@ -1,47 +1,385 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, viewport-fit=cover"
-  />
-  <title>FAIM-QIRF Demo • Ethics & Epistemic Justice</title>
-  <meta name="color-scheme" content="light only" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
-    rel="stylesheet"
-  >
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    html, body { height: 100%; }
-    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    .chip { @apply text-xs px-2 py-1 rounded-full bg-gray-100; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protect Your Brain - The Federation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;700&display=swap');
+
+        :root {
+            --neon-red: #ff3333;
+            --neon-blue: #00f3ff;
+            --dark-bg: #0a0a0a;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--dark-bg);
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .hero-text {
+            text-shadow: 0 0 10px rgba(255, 51, 51, 0.5);
+        }
+
+        .highlight {
+            color: var(--neon-red);
+            font-weight: bold;
+        }
+
+        .highlight-blue {
+            color: var(--neon-blue);
+            font-weight: bold;
+        }
+
+        /* Brain Pulse Animation */
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 51, 51, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 51, 51, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 51, 51, 0); }
+        }
+
+        .pulse-brain {
+            animation: pulse-red 2s infinite;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            border-color: var(--neon-blue);
+        }
+
+        /* Scroll Progress Bar */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--neon-red);
+            z-index: 100;
+            width: 0%;
+        }
+    </style>
 </head>
-<body class="bg-gray-50">
-  <header class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-      <a href="#/home" class="font-bold text-lg">FAIM-QIRF • Demo</a>
-      <nav class="flex gap-3 text-sm">
-        <a class="hover:underline" href="#/playground">Playground</a>
-        <a class="hover:underline" href="#/philosophers">Philosophers</a>
-        <a class="hover:underline" href="#/labs">Injustice Labs</a>
-        <a class="hover:underline" href="#/repair">Repair</a>
-        <a class="hover:underline" href="#/about">About</a>
-      </nav>
-    </div>
-  </header>
+<body>
 
-  <main id="app" class="max-w-7xl mx-auto px-4 py-6"></main>
+    <!-- Progress Bar -->
+    <div id="progress-bar"></div>
 
-  <footer class="border-t mt-10">
-    <div class="max-w-7xl mx-auto px-4 py-6 text-xs text-gray-500">
-      Demo is stateless. Use Export/Import to share a configuration. No tracking, no cookies.
-    </div>
-  </footer>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-black/90 backdrop-blur-md border-b border-gray-800 z-50 p-4 flex justify-between items-center">
+        <div class="text-xl font-bold tracking-widest text-white">THE FEDERATION</div>
+        <div class="space-x-6 hidden md:block">
+            <a href="#assault" class="hover:text-red-500 transition">The Assault</a>
+            <a href="#science" class="hover:text-red-500 transition">The Science</a>
+            <a href="#weapon" class="hover:text-blue-400 transition">The Weapon</a>
+            <a href="#action" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded font-bold transition">Join the Fight</a>
+        </div>
+    </nav>
 
-  <script type="module" src="./app/main.js"></script>
+    <!-- SECTION 1: HERO - THE ASSAULT -->
+    <header id="assault" class="min-h-screen flex flex-col justify-center items-center text-center px-4 relative overflow-hidden pt-20">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20"></div>
+        
+        <h1 class="text-6xl md:text-8xl font-bold mb-6 hero-text opacity-0" id="hero-title">
+            THEY ARE <span class="text-red-600">DESTROYING</span><br>YOUR BRAIN
+        </h1>
+        
+        <p class="text-xl md:text-2xl max-w-3xl mx-auto mb-10 text-gray-300 opacity-0" id="hero-sub">
+            Your exhaustion isn't weakness. Your burnout isn't failure.<br>
+            It is measurable, documentable, peer-reviewed <span class="text-white font-bold">neurological damage</span>.
+        </p>
+
+        <a href="#science" class="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all duration-200 bg-red-600 font-pj rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-600 hover:bg-red-700 opacity-0" id="hero-btn">
+            See the Evidence
+            <svg class="w-5 h-5 ml-2 -mr-1 transition-transform group-hover:translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </a>
+    </header>
+
+    <!-- SECTION 2: THE SCIENCE -->
+    <section id="science" class="py-20 px-4 bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16"><span class="text-red-500">The Mechanism</span> of Injury</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Interactive Brain Visual -->
+                <div class="relative bg-black rounded-2xl border border-gray-700 p-8 shadow-2xl">
+                    <div class="absolute top-4 right-4 text-xs text-gray-500">INTERACTIVE MODEL</div>
+                    
+                    <div class="flex justify-center mb-8">
+                        <!-- SVG Brain Representation -->
+                        <svg width="300" height="300" viewBox="0 0 100 100" class="w-full max-w-xs">
+                            <!-- Brain Outline -->
+                            <path d="M50 10 C 30 10, 10 30, 10 50 C 10 75, 30 90, 50 90 C 70 90, 90 75, 90 50 C 90 30, 70 10, 50 10" fill="none" stroke="#333" stroke-width="2"/>
+                            <!-- PFC Region -->
+                            <circle id="pfc-node" cx="30" cy="40" r="15" fill="#00f3ff" class="transition-all duration-500 opacity-80" />
+                            <text x="30" y="40" text-anchor="middle" dy=".3em" fill="black" font-size="8" font-weight="bold">PFC</text>
+                            <!-- Hippocampus Region -->
+                            <ellipse id="hippo-node" cx="60" cy="60" rx="12" ry="8" fill="#00f3ff" class="transition-all duration-500 opacity-80" />
+                            <text x="60" y="60" text-anchor="middle" dy=".3em" fill="black" font-size="6" font-weight="bold">Memory</text>
+                        </svg>
+                    </div>
+
+                    <div class="space-y-6">
+                        <label class="block text-sm font-bold uppercase text-gray-400">Stress Level (Cortisol)</label>
+                        <input type="range" min="0" max="100" value="0" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-red-600" id="cortisol-slider">
+                        
+                        <div class="grid grid-cols-2 gap-4 text-center">
+                            <div class="bg-gray-800 p-3 rounded">
+                                <div class="text-xs text-gray-400">PFC Function</div>
+                                <div id="pfc-stat" class="text-xl font-bold text-blue-400">100%</div>
+                            </div>
+                            <div class="bg-gray-800 p-3 rounded">
+                                <div class="text-xs text-gray-400">Memory Integrity</div>
+                                <div id="hippo-stat" class="text-xl font-bold text-blue-400">100%</div>
+                            </div>
+                        </div>
+                        <div id="brain-warning" class="text-center text-red-500 font-bold h-6"></div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="space-y-8">
+                    <div class="pl-6 border-l-4 border-red-600 card-reveal">
+                        <h3 class="text-2xl font-bold text-white mb-2">Responsibility Without Control</h3>
+                        <p class="text-gray-400">
+                            When you are responsible for outcomes (patient lives, student learning) but have no control over the means (staffing, resources), your brain floods with <span class="text-white">Cortisol</span>.
+                        </p>
+                    </div>
+
+                    <div class="pl-6 border-l-4 border-gray-700 hover:border-red-600 transition-colors duration-300 card-reveal">
+                        <h3 class="text-2xl font-bold text-white mb-2">PFC Atrophy</h3>
+                        <p class="text-gray-400">
+                            Chronic cortisol kills neurons in the Prefrontal Cortex. You lose the ability to plan, regulate emotions, and maintain your identity. <span class="text-red-500">You become reactive.</span>
+                        </p>
+                    </div>
+
+                    <div class="pl-6 border-l-4 border-gray-700 hover:border-red-600 transition-colors duration-300 card-reveal">
+                        <h3 class="text-2xl font-bold text-white mb-2">Hippocampal Shrinkage</h3>
+                        <p class="text-gray-400">
+                            Your memory center shrinks by up to 8%. You start forgetting safety protocols, patient names, and why you started this job. This is <span class="text-white">Moral Injury</span>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: THE DEATH SPIRAL -->
+    <section class="py-20 px-4 bg-black relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-red-900/20 via-black to-black"></div>
+        
+        <div class="max-w-4xl mx-auto relative z-10 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-12">The Death Spiral</h2>
+            
+            <div class="space-y-4 relative">
+                <!-- Connecting Line -->
+                <div class="absolute left-1/2 top-0 bottom-0 w-1 bg-gray-800 -z-10 transform -translate-x-1/2"></div>
+
+                <div class="bg-gray-900 p-6 rounded-xl border border-red-900/50 w-full md:w-2/3 mx-auto spiral-item opacity-0 translate-y-10">
+                    <h3 class="text-xl font-bold text-red-500">1. Institutional Pressure</h3>
+                    <p class="text-sm text-gray-400">"Do more with less." Unsafe ratios. Ignored warnings.</p>
+                </div>
+
+                <div class="text-2xl text-red-600 font-bold">↓</div>
+
+                <div class="bg-gray-900 p-6 rounded-xl border border-red-900/50 w-full md:w-2/3 mx-auto spiral-item opacity-0 translate-y-10">
+                    <h3 class="text-xl font-bold text-red-500">2. Biological Damage</h3>
+                    <p class="text-sm text-gray-400">Cortisol spikes. PFC degrades. You enter survival mode.</p>
+                </div>
+
+                <div class="text-2xl text-red-600 font-bold">↓</div>
+
+                <div class="bg-gray-900 p-6 rounded-xl border border-red-900/50 w-full md:w-2/3 mx-auto spiral-item opacity-0 translate-y-10">
+                    <h3 class="text-xl font-bold text-red-500">3. Operational Failure</h3>
+                    <p class="text-sm text-gray-400">Errors increase. Burnout spreads. The best staff quit.</p>
+                </div>
+
+                <div class="text-2xl text-red-600 font-bold">↓</div>
+
+                <div class="bg-gray-900 p-6 rounded-xl border border-red-900/50 w-full md:w-2/3 mx-auto spiral-item opacity-0 translate-y-10">
+                    <h3 class="text-xl font-bold text-red-500">4. System Collapse</h3>
+                    <p class="text-sm text-gray-400">Remaining staff face worse conditions. The cycle accelerates.</p>
+                </div>
+            </div>
+
+            <div class="mt-12 p-6 bg-red-900/20 border border-red-600 rounded-lg inline-block">
+                <p class="text-lg font-bold text-red-400">"Resilience training" in this system is like teaching you to hold your breath while you drown.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: THE WEAPON (SOLUTION) -->
+    <section id="weapon" class="py-20 px-4 bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-6">The Weapon We Build</h2>
+            <p class="text-xl text-center text-gray-400 mb-16 max-w-2xl mx-auto">
+                We don't need "mindfulness." We need structural power. The <span class="text-blue-400 font-bold">Polycentric Federation</span> gives us three tools to fight back.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-black p-8 rounded-2xl border border-gray-700 card-hover transition-all duration-300">
+                    <div class="text-5xl mb-6">🛑</div>
+                    <h3 class="text-2xl font-bold text-blue-400 mb-4">The Conscience Gate</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Digital "Stop-Work Authority." When you are forced to violate standards, you press a button. Work stops. You are legally protected.
+                    </p>
+                    <div class="text-xs font-bold text-green-400 uppercase tracking-widest">Restores Control</div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-black p-8 rounded-2xl border border-gray-700 card-hover transition-all duration-300">
+                    <div class="text-5xl mb-6">⚖️</div>
+                    <h3 class="text-2xl font-bold text-purple-400 mb-4">The Sortition Panel</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Your objection isn't reviewed by your boss. It's reviewed by a jury of 7 random peers. You are never alone.
+                    </p>
+                    <div class="text-xs font-bold text-green-400 uppercase tracking-widest">Breaks Isolation</div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-black p-8 rounded-2xl border border-gray-700 card-hover transition-all duration-300">
+                    <div class="text-5xl mb-6">📉</div>
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-4">The FHRI Score</h3>
+                    <p class="text-gray-400 text-sm mb-4">
+                        We track the damage. Low scores trigger higher interest rates for the company. We make destroying your brain expensive.
+                    </p>
+                    <div class="text-xs font-bold text-green-400 uppercase tracking-widest">Enforces Consequences</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: ACTION -->
+    <section id="action" class="py-20 px-4 bg-white text-black">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-5xl md:text-7xl font-bold mb-8">STOP THE DAMAGE</h2>
+            <p class="text-xl md:text-2xl mb-12 max-w-2xl mx-auto text-gray-600">
+                You are not broken. The system is. Join the movement to build the Federation in your workplace.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto text-left">
+                <a href="#" class="block p-6 border-2 border-black hover:bg-black hover:text-white transition-all duration-300 rounded-xl group">
+                    <h3 class="text-xl font-bold mb-2 flex justify-between">
+                        Organize Your Workplace
+                        <span class="transform group-hover:translate-x-2 transition-transform">→</span>
+                    </h3>
+                    <p class="text-sm opacity-80">Download the Conscience Gate contract language.</p>
+                </a>
+
+                <a href="#" class="block p-6 border-2 border-black hover:bg-black hover:text-white transition-all duration-300 rounded-xl group">
+                    <h3 class="text-xl font-bold mb-2 flex justify-between">
+                        Check Your Score
+                        <span class="transform group-hover:translate-x-2 transition-transform">→</span>
+                    </h3>
+                    <p class="text-sm opacity-80">See if your employer is an "Uncompensated Risk" carrier.</p>
+                </a>
+            </div>
+
+            <div class="mt-16 pt-8 border-t border-gray-300 text-sm text-gray-500">
+                <p>Based on research by Sapolsky, McEwen, and the Polycentric Federation Project.</p>
+                <p>Protecting the Neural Substrate of Human Agency.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Animation
+        const tl = gsap.timeline();
+        tl.to("#hero-title", { opacity: 1, y: 0, duration: 1, ease: "power3.out" })
+          .to("#hero-sub", { opacity: 1, y: 0, duration: 1, delay: -0.5 })
+          .to("#hero-btn", { opacity: 1, y: 0, duration: 0.5, delay: -0.5 });
+
+        // Reveal on Scroll
+        gsap.utils.toArray('.card-reveal').forEach(card => {
+            gsap.from(card, {
+                scrollTrigger: {
+                    trigger: card,
+                    start: "top 80%",
+                    toggleActions: "play none none reverse"
+                },
+                opacity: 0,
+                x: -50,
+                duration: 0.8
+            });
+        });
+
+        // Spiral Animation
+        gsap.utils.toArray('.spiral-item').forEach((item, i) => {
+            gsap.to(item, {
+                scrollTrigger: {
+                    trigger: item,
+                    start: "top 75%",
+                    toggleActions: "play none none reverse"
+                },
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                delay: i * 0.2
+            });
+        });
+
+        // Progress Bar
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // Brain Slider Logic
+        const slider = document.getElementById('cortisol-slider');
+        const pfcNode = document.getElementById('pfc-node');
+        const hippoNode = document.getElementById('hippo-node');
+        const pfcStat = document.getElementById('pfc-stat');
+        const hippoStat = document.getElementById('hippo-stat');
+        const warning = document.getElementById('brain-warning');
+
+        slider.addEventListener('input', (e) => {
+            const val = e.target.value;
+            
+            // Color shift
+            const red = Math.floor((val / 100) * 255);
+            const blue = Math.floor(255 - (val / 100) * 255);
+            const color = `rgb(${red}, 0, ${blue})`;
+            
+            pfcNode.setAttribute('fill', color);
+            hippoNode.setAttribute('fill', color);
+
+            // Scale shift (shrinkage)
+            const scale = 1 - (val / 200); // Shrink up to 50% visual
+            pfcNode.setAttribute('r', 15 * scale);
+            hippoNode.setAttribute('rx', 12 * scale);
+            hippoNode.setAttribute('ry', 8 * scale);
+
+            // Text Updates
+            pfcStat.innerText = Math.round(100 - (val * 0.15)) + '%'; // Max 15% loss
+            hippoStat.innerText = Math.round(100 - (val * 0.08)) + '%'; // Max 8% loss
+
+            if(val > 70) {
+                warning.innerText = "⚠️ CRITICAL: STRUCTURAL DAMAGE DETECTED";
+                pfcStat.classList.replace('text-blue-400', 'text-red-500');
+                hippoStat.classList.replace('text-blue-400', 'text-red-500');
+            } else {
+                warning.innerText = "";
+                pfcStat.classList.replace('text-red-500', 'text-blue-400');
+                hippoStat.classList.replace('text-red-500', 'text-blue-400');
+            }
+        });
+    </script>
 </body>
 </html>
